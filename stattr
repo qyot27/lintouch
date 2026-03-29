@@ -1,5 +1,7 @@
 #!/bin/sh
 
-CREATION_TIME=$(getfattr --dump --match=user.date.created --only-values "$1")
+for n in "$@" ; do
+CREATION_TIME=$(getfattr --dump --match=user.date.created --only-values "$n")
 
-stat "$1" | sed 's/^/ /g' && echo "Created: $CREATION_TIME"
+stat "$n" | sed 's/^/ /g' && echo "Created: $CREATION_TIME"
+done
