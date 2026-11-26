@@ -5,3 +5,6 @@ CREATION_TIME=$(getfattr --dump --match=user.date.created --only-values "$n")
 
 stat "$n" | sed 's/^/ /g' && echo "Created: $CREATION_TIME"
 done
+
+[ "$(getfattr --dump --match=date* "$n")" ] && echo "\nDate-related xattrs:"
+getfattr --dump --match=date* "$n" | grep -v file:
